@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Property Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 15px; color: #222; }
+    h1 { color: #1f4e79; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 20px; padding: 10px 20px; background: #1f4e79; color: white; border: none; cursor: pointer; font-size: 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: right; }
+    th { background: #f2f2f2; }
+    td:first-child, th:first-child { text-align: left; }
+    .errors { background: #fde2e2; padding: 10px; border-radius: 5px; }
+    .verdict { font-size: 28px; font-weight: bold; padding: 10px; border-radius: 5px; text-align: center; }
+    .BUY { background: #d4edda; color: #155724; }
+    .MAYBE { background: #fff3cd; color: #856404; }
+    .PASS { background: #f8d7da; color: #721c24; }
+    .neg { color: #c0392b; }
+    .note { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>
