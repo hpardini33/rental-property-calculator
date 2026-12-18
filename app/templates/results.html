@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Results</h1>
+<p>${{ "{:,.0f}".format(price) }} property, ${{ "{:,.0f}".format(rent) }}/month rent, {{ rate }}% interest</p>
+
+<div class="verdict {{ verdict }}">{{ verdict }}</div>
+
+<table>
+  <tr><th>Metric</th><th>Value</th></tr>
+  <tr><td>Cash needed upfront</td><td>${{ "{:,.0f}".format(res.cash_in) }}</td></tr>
+  <tr><td>Monthly mortgage</td><td>${{ "{:,.2f}".format(res.monthly_mortgage) }}</td></tr>
+  <tr><td>NOI (yearly)</td><td>${{ "{:,.0f}".format(res.noi) }}</td></tr>
+  <tr><td>Monthly cash flow</td>
+      <td class="{{ 'neg' if res.monthly_cash_flow < 0 }}">${{ "{:,.2f}".format(res.monthly_cash_flow) }}</td></tr>
+  <tr><td>Cap rate</td><td>{{ "{:.2%}".format(res.cap_rate) }}</td></tr>
+  <tr><td>Cash on cash return</td><td>{{ "{:.2%}".format(res.coc) }}</td></tr>
+  <tr><td>DSCR</td><td>{{ "{:.2f}".format(res.dscr) if res.dscr else "n/a" }}</td></tr>
+</table>
+
+<p class="note">BUY = DSCR at least 1.25 and cash on cash at least 8%. MAYBE = positive cash flow. PASS = negative cash flow.</p>
+
+<h2>What if rates or rent change?</h2>
+<p class="note">Monthly cash flow at different interest rates and rents</p>
+<table>
+  <tr><th>Interest rate</th><th>Rent -10%</th><th>Same rent</th><th>Rent +10%</th></tr>
+  {% for row in table %}
+  <tr>
+    <td>{{ row.rate }}%</td>
+    {% for cf in row.cash_flows %}
+      <td class="{{ 'neg' if cf < 0 }}">${{ "{:,}".format(cf) }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+
+<p><a href="/">Analyze another property</a></p>
+{% endblock %}

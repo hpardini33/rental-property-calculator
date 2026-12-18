@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Rental Property Calculator</h1>
+<p>Enter a property's info to see if it's a good rental investment.</p>
+
+{% if errors %}
+<div class="errors">
+  <ul>
+    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form action="/results" method="POST">
+  <label>Purchase price ($)</label>
+  <input name="price" value="{{ form.get('price', '350000') }}">
+
+  <label>Monthly rent ($)</label>
+  <input name="rent" value="{{ form.get('rent', '2800') }}">
+
+  <label>Interest rate (%)</label>
+  <input name="rate" value="{{ form.get('rate', rate) }}">
+  {% if rate_date %}
+    <p class="note">Current 30 year average from FRED, week of {{ rate_date }}</p>
+  {% else %}
+    <p class="note">Couldn't reach FRED, so this is a backup rate</p>
+  {% endif %}
+
+  <label>Down payment (%)</label>
+  <input name="down_pct" value="{{ form.get('down_pct', '25') }}">
+
+  <label>Property tax per year ($)</label>
+  <input name="tax" value="{{ form.get('tax', '4200') }}">
+
+  <label>Insurance per year ($)</label>
+  <input name="insurance" value="{{ form.get('insurance', '1500') }}">
+
+  <label>HOA per month ($)</label>
+  <input name="hoa" value="{{ form.get('hoa', '0') }}">
+
+  <button type="submit">Analyze</button>
+</form>
+
+<p class="note">Assumes 3% closing costs, 30 year loan, 5% vacancy, and 21% of rent set aside for maintenance, management, and big repairs.</p>
+{% endblock %}
