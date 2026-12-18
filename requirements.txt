@@ -1,0 +1,4 @@
+pandas
+flask
+pytest
+python-dotenv
