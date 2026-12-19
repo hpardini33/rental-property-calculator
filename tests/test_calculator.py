@@ -1,3 +1,14 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - Checks the mortgage formula against a known example ($100,000 at 6% for
+#   30 years = $599.55 a month)
+# - Checks input validation, the main metrics, all three verdicts, and the
+#   size of the sensitivity table
+# ----------------------------------------------------------------------
+
 from app.calculator import mortgage_payment, validate_inputs, analyze, verdict, sensitivity_table
 
 

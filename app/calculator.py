@@ -1,3 +1,16 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - mortgage_payment() uses the standard loan formula to get the monthly payment
+# - validate_inputs() catches bad inputs (like a negative price) before any math runs
+# - analyze() calculates NOI, cash flow, cap rate, cash on cash return, and DSCR
+# - verdict() returns BUY (DSCR >= 1.25 and cash on cash >= 8%), MAYBE (positive
+#   cash flow), or PASS (negative cash flow)
+# - sensitivity_table() reruns analyze() at 5 interest rates and 3 rent levels
+# ----------------------------------------------------------------------
+
 # app/calculator.py
 # All the rental property math: mortgage payment, metrics, and the buy/pass verdict.
 

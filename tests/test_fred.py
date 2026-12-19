@@ -1,3 +1,14 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - Uses pytest's monkeypatch to replace pd.read_csv with fake data, so the
+#   tests don't need internet and always give the same result
+# - Checks that the data gets cleaned and that the backup rate is used when
+#   the download fails
+# ----------------------------------------------------------------------
+
 # These tests don't actually call FRED. We replace pd.read_csv with a fake
 # version (using pytest's monkeypatch) so the tests are fast and don't need internet.
 

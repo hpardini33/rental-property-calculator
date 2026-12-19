@@ -119,6 +119,10 @@ The app assumes 3% closing costs, a 30 year loan, 5% vacancy, and 21% of rent se
 - Multi-year projections with rent growth and appreciation
 - Estimate market rent from an address using a rental listings API
 
+## AI Use
+
+This project was built with help from Claude (Anthropic), an AI coding assistant, which helped write the code, tests, and documentation. I reviewed, ran, and tested everything myself. Each Python file has a comment at the top citing this and summarizing what the file does.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

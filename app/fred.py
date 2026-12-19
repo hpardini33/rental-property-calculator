@@ -1,3 +1,15 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - Downloads weekly 30 year mortgage rates from FRED as a CSV using pandas
+#   (no API key needed)
+# - Cleans the data: renames columns, converts dates, drops missing "." values
+# - get_current_rate() returns the latest rate, or a 6.5% backup rate if the
+#   download fails so the app still works
+# ----------------------------------------------------------------------
+
 # app/fred.py
 # Gets 30 year mortgage rates from FRED (Federal Reserve Economic Data).
 # The CSV link doesn't need an API key.

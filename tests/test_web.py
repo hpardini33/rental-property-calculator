@@ -1,3 +1,13 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - Uses Flask's test client to load pages without running a server
+# - Replaces the FRED rate with a fake one so no internet is needed
+# - Checks the home page, the results page, and the error message for bad input
+# ----------------------------------------------------------------------
+
 # Tests for the Flask web app. get_current_rate is replaced with a fake
 # so the tests don't call FRED.
 

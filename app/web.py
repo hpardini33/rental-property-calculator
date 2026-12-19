@@ -1,3 +1,16 @@
+# ----------------------------------------------------------------------
+# AI citation: This code was written with help from Claude (Anthropic),
+# an AI coding assistant. I reviewed, ran, and tested it myself.
+#
+# What this file does:
+# - Flask app with two pages: "/" shows the form with today's rate filled in,
+#   and "/results" runs the analysis and shows the verdict
+# - to_number() turns form text into numbers (handles commas and $ signs)
+# - If an input is invalid, the user goes back to the form with error messages
+#   and their other values kept
+# - The Flask secret key is loaded from the .env file with python-dotenv
+# ----------------------------------------------------------------------
+
 # app/web.py
 # The Flask web app. Run it with:  flask --app app.web run
 
